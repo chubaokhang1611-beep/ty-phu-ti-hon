@@ -1,0 +1,1040 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tỷ Phú Tí Hon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout concept: two rounded app frames side by side (child in blue, parent in violet), each with its own white sidebar and pale-blue canvas, exactly like the reference mockup; one frame at a time on narrow screens. */
+  :root {
+    --brand: #2E7D32;
+    --brand-dark: #1B5E20;
+    --sun: #FFC857;
+    --azure: #2F63D8;
+    --canvas: #F5F8FF;
+    --ink: #1C2733;
+    --mute: #64718A;
+    --line: #E6ECF6;
+    --font-display: "Baloo 2", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  html, body { min-height: 100%; }
+  body {
+    background: #EEF2FC linear-gradient(135deg, #EAF1FF 0%, #F4F0FF 100%) fixed;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .page {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 16px;
+    max-width: 1720px;
+    margin: 0 auto;
+  }
+  h1, h2, h3 { text-wrap: balance; font-family: var(--font-display); }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--azure); outline-offset: 2px; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .noscroll { scrollbar-width: none; }
+  .noscroll::-webkit-scrollbar { display: none; }
+
+  /* frames */
+  .both { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+  .pane { display: none; }
+  .pane.on { display: block; }
+  .switcher { display: flex; margin-bottom: 14px; }
+  @media (min-width: 1360px) {
+    .both { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pane { display: block; }
+    .switcher { display: none; }
+  }
+  .frame {
+    container-type: inline-size;
+    border: 3px solid transparent;
+    border-radius: 26px;
+    overflow: hidden;
+    background:
+      linear-gradient(#F5F8FF, #F5F8FF) padding-box,
+      linear-gradient(145deg, #5F9BFF, #A9C8FF 55%, #DCE8FF) border-box;
+    box-shadow: 0 14px 34px rgba(70, 100, 170, 0.16);
+  }
+  .frame.parent {
+    background:
+      linear-gradient(#F5F8FF, #F5F8FF) padding-box,
+      linear-gradient(145deg, #8E7CFF, #BFB1FF 55%, #E3DCFF) border-box;
+  }
+  .shell { display: flex; flex-direction: column; }
+  .side { background: #fff; padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    display: flex; align-items: center; gap: 10px; flex-shrink: 0; white-space: nowrap;
+    border-radius: 12px; padding: 9px 12px; font-weight: 700; font-size: 14px; text-align: left;
+    color: #44546A; transition: background .15s;
+  }
+  .nav-btn:hover { background: #F1F5FC; }
+  .nav-btn[aria-current="page"] { background: #E5EDFF; color: var(--azure); }
+  .parent .nav-btn[aria-current="page"] { background: #ECE8FF; color: #5B45D6; }
+  .main { flex: 1; min-width: 0; padding: 16px; }
+  .g2, .g3 { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+  @container (min-width: 560px) {
+    .shell { flex-direction: row; }
+    .side { width: 178px; flex-shrink: 0; border-bottom: 0; border-right: 1px solid var(--line); padding: 20px 12px; gap: 22px; }
+    .nav { flex-direction: column; overflow: visible; gap: 4px; }
+    .nav-btn { white-space: normal; padding: 10px 12px; }
+    .main { padding: 22px 20px 24px; }
+    .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @container (min-width: 620px) {
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .pop { animation: pop .22s ease-out both; }
+  @media (prefers-reduced-motion: reduce) { .pop { animation: none; } * { transition: none !important; } }
+</style>
+
+<div id="root"></div>
+
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    fontFamily: { display: ['"Baloo 2"', 'Nunito', 'system-ui', 'sans-serif'] },
+    colors: {
+      brand: { DEFAULT: '#2E7D32', dark: '#1B5E20', soft: '#E3F5E7' },
+      sun: { DEFAULT: '#FFC857', deep: '#D9A02A', soft: '#FFF4D6' },
+      azure: { DEFAULT: '#2F63D8', soft: '#E5EDFF' },
+      warn: { DEFAULT: '#B4540A', soft: '#FFEBD8' },
+      bad: { DEFAULT: '#B8342A', soft: '#FDE3E0' },
+      ink: '#1C2733', mute: '#64718A', line: '#E6ECF6', canvas: '#F5F8FF'
+    }
+  } } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+(function () {
+  const { useState, useEffect, useRef } = React;
+  const html = htm.bind(React.createElement);
+
+  /* ---------- helpers ---------- */
+  const fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const today = () => { const d = new Date(); return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); };
+
+  const cardCls = "rounded-2xl border border-line bg-white p-4 shadow-[0_2px_10px_rgba(60,90,160,0.07)]";
+  const BTN = {
+    green: "bg-brand text-white shadow-[0_3px_0_#1B5E20] hover:bg-[#2a7330] active:translate-y-[2px] active:shadow-[0_1px_0_#1B5E20] disabled:bg-[#B7C4BA] disabled:shadow-[0_3px_0_#9AA99E]",
+    pale: "border-2 border-[#BFE3C6] bg-[#F1FAF3] text-brand-dark hover:bg-[#E3F5E7]",
+    sun: "bg-sun text-ink shadow-[0_3px_0_#D9A02A] hover:bg-[#ffd06e] active:translate-y-[2px] active:shadow-[0_1px_0_#D9A02A] disabled:opacity-50",
+    red: "border-2 border-[#F0B6B0] bg-white text-bad hover:bg-bad-soft",
+    ghost: "border-2 border-line bg-white text-[#44546A] hover:bg-canvas",
+    soft: "bg-azure-soft text-azure hover:bg-[#d9e6ff]",
+    outline: "border-2 border-[#BFD3FF] bg-white text-azure hover:bg-azure-soft"
+  };
+  const SZ = { md: "px-5 py-2.5 text-base", sm: "px-3.5 py-1.5 text-sm", xs: "px-2.5 py-1 text-xs" };
+  const btn = (k, s = "md") => "inline-flex items-center justify-center gap-1.5 rounded-full font-display font-bold transition disabled:cursor-not-allowed " + BTN[k] + " " + SZ[s];
+
+  const TONES = { ok: "bg-[#DDF3E2] text-brand-dark", warn: "bg-warn-soft text-warn", bad: "bg-bad-soft text-bad", info: "bg-azure-soft text-azure", grey: "bg-canvas text-mute border border-line" };
+  function Chip({ tone = "ok", children }) {
+    return html`<span className=${"inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1 text-[13px] font-bold " + TONES[tone]}>${children}</span>`;
+  }
+  const REQ = { pending: ["warn", "Chờ duyệt"], approved: ["ok", "Đã duyệt"], rejected: ["bad", "Đã từ chối"] };
+  function ReqChip({ status }) { return html`<${Chip} tone=${REQ[status][0]}>${REQ[status][1]}<//>`; }
+  function TaskChip({ done, submitted, confirm, id }) {
+    if (done) return html`<${Chip} tone="ok">Đã hoàn thành<//>`;
+    if (submitted) return html`<span className="flex flex-wrap items-center gap-1.5"><${Chip} tone="warn">Chờ xác nhận<//>${confirm && html`<button onClick=${() => confirm(id)} className=${btn("green", "xs")}>Xác nhận</button>`}</span>`;
+    return html`<${Chip} tone="warn">Chưa hoàn thành<//>`;
+  }
+
+  /* ---------- icons & art ---------- */
+  const ICONS = {
+    home: "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+    book: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13",
+    check: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6",
+    wallet: "M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14.5h2",
+    target: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+    store: "M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M10 20v-5h4v5",
+    cart: "M3 4h2l2.4 11h10.2L20 7H6M9 19.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0M16 19.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0",
+    clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+    users: "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 4.2a3.5 3.5 0 0 1 0 6.6",
+    gift: "M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3.5 2 5 1zM12 7c1.5-3 5-3 5-1s-3.5 2-5 1z",
+    chart: "M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3",
+    gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+    bell: "M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0",
+    plus: "M12 5v14M5 12h14",
+    chevR: "M9 6l6 6-6 6",
+    chevD: "M6 9l6 6 6-6",
+    arrow: "M5 12h14M13 6l6 6-6 6",
+    back: "M19 12H5M11 6l-6 6 6 6",
+    lock: "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3",
+    crown: "M4 18h16M5 16l-1-8 5 4 3-6 3 6 5-4-1 8z"
+  };
+  function Icon({ name, size = 20, stroke = 2 }) {
+    return html`<svg width=${size} height=${size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth=${stroke} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0"><path d=${ICONS[name]} /></svg>`;
+  }
+  function Coin({ size = 22 }) {
+    return html`<svg width=${size} height=${size} viewBox="0 0 32 32" aria-hidden="true" className="shrink-0"><circle cx="16" cy="16" r="14" fill="#FFC857" stroke="#D9A02A" strokeWidth="2"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#D9A02A" strokeWidth="1.5" strokeDasharray="2 2.4"/><text x="16" y="21.5" textAnchor="middle" fontFamily="Baloo 2, sans-serif" fontWeight="800" fontSize="15" fill="#8A5F0B">$</text></svg>`;
+  }
+  function Logo() {
+    return html`
+      <div className="flex items-center gap-2">
+        <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
+          <polygon points="11,19 17,25 24,11 31,25 37,19 35,29 13,29" fill="#FFC857" stroke="#D9A02A" strokeWidth="1.6" strokeLinejoin="round"/>
+          <circle cx="24" cy="36" r="10" fill="#FFC857" stroke="#D9A02A" strokeWidth="2"/>
+          <text x="24" y="41" textAnchor="middle" fontFamily="Baloo 2, sans-serif" fontWeight="800" fontSize="14" fill="#8A5F0B">$</text>
+        </svg>
+        <div className="font-display text-[21px] font-extrabold leading-[0.95]"><div className="text-[#2F8F4A]">Tỷ Phú</div><div className="text-[#F08A00]">Tí Hon</div></div>
+      </div>`;
+  }
+  function Avatar({ kind = "boy", size = 56 }) {
+    const mom = kind === "mom";
+    return html`
+      <svg width=${size} height=${size} viewBox="0 0 64 64" aria-hidden="true" className="shrink-0 rounded-full">
+        <rect width="64" height="64" fill=${mom ? "#FFE1EA" : "#FFF0C2"} />
+        ${mom && html`<path d="M15 38c-2-17 8-25 17-25s19 8 17 25l-2 14H17z" fill="#3B2A20"/>`}
+        <path d="M10 64c2-12 10-16 22-16s20 4 22 16z" fill=${mom ? "#E8798F" : "#3AA655"} />
+        <circle cx="32" cy="34" r="14" fill="#FFD9B8" />
+        ${mom
+          ? html`<path d="M18 32c4-11 24-13 28 0-6-4-22-4-28 0z" fill="#3B2A20"/>`
+          : html`<path d="M18 31c0-11 6-17 14-17s14 6 14 17c-4-5-9-7-14-7s-10 2-14 7z" fill="#3B2A20"/>`}
+        <circle cx="26.5" cy="35" r="1.8" fill="#3B2A20"/><circle cx="37.5" cy="35" r="1.8" fill="#3B2A20"/>
+        <path d="M27 40q5 5 10 0" stroke="#3B2A20" strokeWidth="2" fill="none" strokeLinecap="round"/>
+      </svg>`;
+  }
+  function KidArt() {
+    const star = "M0-8l2.4 5 5.6.8-4 3.9 1 5.5L0 4.6-5 7.2l1-5.5-4-3.9 5.6-.8z";
+    return html`
+      <svg viewBox="0 0 220 150" className="h-32 w-auto max-w-full" aria-hidden="true">
+        <circle cx="180" cy="30" r="15" fill="#FFC857"/>
+        <g fill="#fff"><ellipse cx="38" cy="30" rx="22" ry="9"/><ellipse cx="56" cy="24" rx="14" ry="9"/></g>
+        <path d=${star} transform="translate(62 78)" fill="#FFC857"/>
+        <path d=${star} transform="translate(176 84) scale(.8)" fill="#FFC857"/>
+        <rect x="95" y="118" width="12" height="26" rx="5" fill="#2B4C8C"/><rect x="113" y="118" width="12" height="26" rx="5" fill="#2B4C8C"/>
+        <ellipse cx="101" cy="146" rx="10" ry="4" fill="#fff"/><ellipse cx="119" cy="146" rx="10" ry="4" fill="#fff"/>
+        <rect x="90" y="84" width="40" height="42" rx="15" fill="#3AA655"/>
+        <path d="M94 94Q78 102 76 116" stroke="#FFD9B8" strokeWidth="9" strokeLinecap="round" fill="none"/>
+        <path d="M126 94Q147 88 151 60" stroke="#FFD9B8" strokeWidth="9" strokeLinecap="round" fill="none"/>
+        <circle cx="151" cy="55" r="8" fill="#FFD9B8"/>
+        <circle cx="110" cy="62" r="24" fill="#FFD9B8"/>
+        <path d="M86 58c0-16 12-24 24-24s24 8 24 24c-6-8-14-12-24-12s-18 4-24 12z" fill="#3B2A20"/>
+        <circle cx="101" cy="65" r="2.6" fill="#3B2A20"/><circle cx="119" cy="65" r="2.6" fill="#3B2A20"/>
+        <circle cx="95" cy="73" r="4" fill="#FFA9A0" opacity=".6"/><circle cx="125" cy="73" r="4" fill="#FFA9A0" opacity=".6"/>
+        <path d="M101 73q9 8 18 0" stroke="#3B2A20" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+      </svg>`;
+  }
+  function CarArt({ w = 60 }) {
+    return html`
+      <svg width=${w} viewBox="0 0 64 40" aria-hidden="true" className="shrink-0">
+        <ellipse cx="32" cy="38" rx="26" ry="2" fill="#000" opacity=".08"/>
+        <rect x="4" y="18" width="56" height="13" rx="5" fill="#E8352E"/>
+        <path d="M15 18 L21 8 H43 L51 18 Z" fill="#E8352E"/>
+        <path d="M19 17 L24 10 H31 V17 Z" fill="#CBE8FF"/><path d="M34 17 V10 H41 L46 17 Z" fill="#CBE8FF"/>
+        <rect x="4" y="25" width="56" height="3" fill="#C42620"/>
+        <circle cx="16" cy="31" r="6" fill="#2A2F3A"/><circle cx="16" cy="31" r="2.5" fill="#D5DCE6"/>
+        <circle cx="48" cy="31" r="6" fill="#2A2F3A"/><circle cx="48" cy="31" r="2.5" fill="#D5DCE6"/>
+        <circle cx="58" cy="22" r="2" fill="#FFD54A"/>
+      </svg>`;
+  }
+  function HeadArt({ w = 44 }) {
+    return html`
+      <svg width=${w} viewBox="0 0 48 44" aria-hidden="true" className="shrink-0">
+        <path d="M9 28V22a15 15 0 0 1 30 0v6" stroke="#2F63D8" strokeWidth="4.5" fill="none" strokeLinecap="round"/>
+        <rect x="4" y="25" width="11" height="15" rx="5" fill="#2F63D8"/><rect x="33" y="25" width="11" height="15" rx="5" fill="#2F63D8"/>
+        <rect x="7" y="28" width="5" height="9" rx="2.5" fill="#9DBBFF"/><rect x="36" y="28" width="5" height="9" rx="2.5" fill="#9DBBFF"/>
+      </svg>`;
+  }
+  function GoalArt({ g, big }) {
+    if (g.art === "car") return html`<${CarArt} w=${big ? 66 : 50} />`;
+    if (g.art === "head") return html`<${HeadArt} w=${big ? 52 : 40} />`;
+    return html`<${EmojiTile} emoji=${g.emoji} tone="bg-azure-soft" />`;
+  }
+  function EmojiTile({ emoji, tone = "bg-sun-soft" }) {
+    return html`<span className=${"grid h-11 w-11 shrink-0 place-items-center rounded-xl text-[22px] " + tone} aria-hidden="true">${emoji}</span>`;
+  }
+
+  /* ---------- small UI parts ---------- */
+  function Progress({ value, max, h = "h-2" }) {
+    const pct = Math.min(100, Math.round((value / max) * 100));
+    return html`<div className=${"w-full overflow-hidden rounded-full bg-[#E3EBE5] " + h} role="progressbar" aria-valuenow=${value} aria-valuemin="0" aria-valuemax=${max}><div className="h-full rounded-full bg-brand transition-all" style=${{ width: pct + "%" }}></div></div>`;
+  }
+  function SectionHead({ title, onAll }) {
+    return html`<div className="mb-2 flex items-center justify-between gap-3"><h2 className="text-lg font-extrabold">${title}</h2>${onAll && html`<button onClick=${onAll} className="inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-sm font-bold text-azure hover:bg-azure-soft">Xem tất cả <${Icon} name="arrow" size=${13} /></button>`}</div>`;
+  }
+  function PageTitle({ title, sub }) {
+    return html`<div><h1 className="text-[26px] font-extrabold leading-tight">${title}</h1>${sub && html`<p className="text-sm font-semibold text-mute">${sub}</p>`}</div>`;
+  }
+  function BackLink({ onClick, children }) {
+    return html`<button onClick=${onClick} className="mb-3 inline-flex items-center gap-2 rounded-xl px-2 py-1 font-bold text-azure hover:bg-azure-soft"><${Icon} name="back" size=${18} />${children}</button>`;
+  }
+  function RoundBtn({ name, label, onClick, dot }) {
+    return html`<button onClick=${onClick} aria-label=${label} className="relative grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-[#44546A] hover:bg-canvas"><${Icon} name=${name} size=${19} />${dot && html`<span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#F2542D]"></span>`}</button>`;
+  }
+  function Top({ S, left }) {
+    return html`
+      <header className="mb-4 flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">${left}</div>
+        <div className="flex shrink-0 items-center gap-2">
+          <${RoundBtn} name="bell" label="Thông báo" dot=${true} onClick=${() => S.toast("Bạn chưa có thông báo mới.")} />
+          ${S.role === "child"
+            ? html`<${RoundBtn} name="gear" label="Cài đặt" onClick=${() => S.toast("Cài đặt dành cho phụ huynh.")} />`
+            : html`<button onClick=${() => S.toast("Đây là bản mockup, chưa có hồ sơ.")} className="flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-3 hover:bg-canvas"><${Avatar} kind="mom" size=${32} /><span className="hidden text-left leading-tight sm:block"><span className="block text-[13px] font-bold">Chị Lan</span><span className="block text-xs font-semibold text-mute">Phụ huynh</span></span><${Icon} name="chevD" size=${15} /></button>`}
+        </div>
+      </header>`;
+  }
+  function Table({ head, children, min = 480 }) {
+    return html`
+      <div className="-mx-1 overflow-x-auto px-1">
+        <table className="w-full border-collapse text-left" style=${{ minWidth: min + "px" }}>
+          <thead><tr className="border-b border-line text-[13px] font-bold text-mute">${head.map((h) => html`<th key=${h} className="whitespace-nowrap px-2 py-2 font-bold">${h}</th>`)}</tr></thead>
+          <tbody className="divide-y divide-line text-[14px]">${children}</tbody>
+        </table>
+      </div>`;
+  }
+
+  /* ---------- navigation ---------- */
+  const CHILD_NAV = [
+    { id: "home", label: "Trang chủ", icon: "home" },
+    { id: "tasks", label: "Nhiệm vụ", icon: "check" },
+    { id: "wallet", label: "Ví tiền ảo", icon: "wallet" },
+    { id: "goals", label: "Mục tiêu tiết kiệm", icon: "target" },
+    { id: "shop", label: "Cửa hàng", icon: "store" },
+    { id: "requests", label: "Yêu cầu mua sắm", icon: "cart" }
+  ];
+  const PARENT_NAV = [
+    { id: "home", label: "Trang chủ", icon: "home" },
+    { id: "kids", label: "Quản lý con", icon: "users" },
+    { id: "tasks", label: "Nhiệm vụ", icon: "check" },
+    { id: "rewards", label: "Phần thưởng", icon: "gift" },
+    { id: "requests", label: "Yêu cầu mua sắm", icon: "cart" },
+    { id: "reports", label: "Báo cáo", icon: "chart" },
+    { id: "settings", label: "Cài đặt", icon: "gear" }
+  ];
+
+  /* ============================== CHILD ============================== */
+  function TaskRow({ t, onDone }) {
+    return html`
+      <li className="flex items-center gap-3 py-2.5">
+        <${EmojiTile} emoji=${t.emoji} tone="bg-azure-soft" />
+        <div className="min-w-0 flex-1">
+          <div className="font-display text-[17px] font-bold leading-tight">${t.name}</div>
+          <div className="mt-0.5 flex items-center gap-1.5 text-sm font-bold text-[#B47A00]"><${Coin} size=${15} /> +${t.reward}</div>
+        </div>
+        ${t.done
+          ? html`<span className=${btn("green", "sm") + " pointer-events-none"}>Hoàn thành</span>`
+          : t.submitted
+            ? html`<${Chip} tone="warn">Chờ xác nhận<//>`
+            : html`<button onClick=${() => onDone(t.id)} title="Bấm khi bạn đã làm xong" className=${btn("pale", "sm")}>Chưa hoàn thành</button>`}
+      </li>`;
+  }
+  function GoalTile({ g, onAdd }) {
+    const pct = Math.round((g.saved / g.target) * 100);
+    return html`
+      <div className=${cardCls + " flex min-w-0 flex-col gap-2 !p-3"}>
+        <div className="flex items-center gap-2">
+          <${GoalArt} g=${g} />
+          <div className="min-w-0 flex-1"><div className="font-display text-[15px] font-bold leading-tight">${g.name}</div><div className="tnum text-xs font-semibold text-mute">${fmt(g.saved)} / ${fmt(g.target)} VNĐ ảo</div></div>
+        </div>
+        <div className="flex items-center gap-2"><${Progress} value=${g.saved} max=${g.target} /><span className="tnum text-xs font-extrabold text-brand">${pct}%</span></div>
+        ${onAdd && html`<button onClick=${() => onAdd(g.id)} disabled=${g.saved >= g.target} className=${btn("sun", "sm") + " self-start"}>Gửi thêm 10.000 ảo</button>`}
+        ${onAdd && g.saved >= g.target && html`<div className="text-xs font-bold text-brand-dark">Hãy nói với bố mẹ để đổi thành phần thưởng thật nhé!</div>`}
+      </div>`;
+  }
+
+  function ChildHome({ S }) {
+    const g = S.goals[0];
+    const quick = [
+      { id: "shop", icon: "store", t: "Cửa hàng", d: "Khám phá món bé muốn mua", tone: "bg-[#FFE7D1] text-[#C4570A]" },
+      { id: "requests", icon: "cart", t: "Yêu cầu mua sắm", d: "Gửi và theo dõi yêu cầu", tone: "bg-azure-soft text-azure" },
+      { id: "wallet", icon: "clock", t: "Lịch sử", d: "Xem lịch sử giao dịch", tone: "bg-[#DDF1F7] text-[#0F7C99]" }
+    ];
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`
+          <div className="flex items-center gap-3">
+            <${Avatar} kind="boy" size=${56} />
+            <div className="min-w-0"><h1 className="text-[24px] font-extrabold leading-tight">Xin chào, Minh!</h1><p className="text-sm font-semibold text-mute">Cùng cố gắng để đạt được mục tiêu của bạn nhé!</p></div>
+          </div>`} />
+
+        <section className="mb-3 flex items-center justify-between gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#DDF3E4] via-[#F0F8DF] to-[#FFF1C4] pl-4 pr-2">
+          <div className="flex items-start gap-2.5 py-3">
+            <div className="flex flex-col gap-0.5 pt-1" aria-hidden="true">${[0, 1, 2].map((i) => html`<span key=${i} className="text-base leading-none text-[#F2B01E]">★</span>`)}</div>
+            <p className="max-w-[215px] font-display text-[20px] font-extrabold leading-snug text-brand-dark">Mỗi nhiệm vụ hoàn thành là một bước tiến tới ước mơ của bạn!</p>
+          </div>
+          <${KidArt} />
+        </section>
+
+        <section className=${cardCls + " mb-3 flex flex-wrap items-center gap-3"}>
+          <${EmojiTile} emoji="📘" tone="bg-sun-soft" />
+          <div className="min-w-0 flex-1"><div className="font-display text-[17px] font-bold leading-tight">Bài học tài chính · ${Object.keys(S.learned).length}/4 bài</div><div className="text-sm font-semibold text-mute">Học xong mới mở khóa Nhiệm vụ, Ví tiền ảo, Mục tiêu tiết kiệm, Cửa hàng và Yêu cầu mua sắm.</div></div>
+          <button onClick=${() => S.go("learn")} className=${btn("green", "sm")}>Học ngay <${Icon} name="arrow" size=${15} /></button>
+        </section>
+
+        <section className="g2 mb-3">
+          <div className=${cardCls + " flex items-center gap-3"}>
+            <${Coin} size=${54} />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2 text-[13px] font-bold text-mute"><span>Số dư ví</span><span className="text-[#C98200]"><${Icon} name="crown" size=${15} /></span></div>
+              <div className="tnum font-display text-[32px] font-extrabold leading-none text-[#E09B00]">${fmt(S.balance)}</div>
+              <div className="mb-1.5 text-[13px] font-bold text-mute">VNĐ ảo</div>
+              <button onClick=${() => S.go("wallet")} className=${btn("soft", "xs")}>Xem chi tiết <${Icon} name="chevR" size=${12} /></button>
+            </div>
+          </div>
+          <div className=${cardCls + " flex items-center gap-3"}>
+            <div className="min-w-0 flex-1">
+              <div className="text-[13px] font-bold text-mute">Mục tiêu tiết kiệm</div>
+              <div className="font-display text-xl font-extrabold leading-tight">${g ? g.name : "Chưa có mục tiêu"}</div>
+              ${g && html`<div className="mt-2"><${Progress} value=${g.saved} max=${g.target} /></div><div className="tnum mt-1 text-[13px] font-bold text-mute">${fmt(g.saved)} / ${fmt(g.target)} VNĐ ảo</div>`}
+            </div>
+            ${g && html`<${GoalArt} g=${g} big=${true} />`}
+          </div>
+        </section>
+
+        <section className=${cardCls + " mb-3"}>
+          <${SectionHead} title="Nhiệm vụ hôm nay" onAll=${() => S.go("tasks")} />
+          <ul className="divide-y divide-line">${S.tasks.slice(0, 3).map((t) => html`<${TaskRow} key=${t.id} t=${t} onDone=${S.completeTask} />`)}</ul>
+        </section>
+
+        <section className="mb-3">
+          <${SectionHead} title="Mục tiêu tiết kiệm của bạn" onAll=${() => S.go("goals")} />
+          <div className="g3">
+            ${S.goals.slice(0, 2).map((x) => html`<${GoalTile} key=${x.id} g=${x} />`)}
+            <button onClick=${() => S.go("goals")} className="flex min-h-[96px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-dashed border-[#BFD3FF] bg-white text-sm font-bold text-azure hover:bg-azure-soft"><${Icon} name="plus" size=${22} />Thêm mục tiêu</button>
+          </div>
+        </section>
+
+        <section className=${cardCls + " grid !p-2 sm:grid-cols-3 sm:divide-x sm:divide-line"}>
+          ${quick.map((q) => html`
+            <button key=${q.id} onClick=${() => S.go(q.id)} className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left hover:bg-canvas">
+              <span className=${"grid h-10 w-10 shrink-0 place-items-center rounded-xl " + q.tone}><${Icon} name=${q.icon} size=${20} /></span>
+              <span className="min-w-0"><span className="block font-display text-[15px] font-bold leading-tight">${q.t}</span><span className="block text-xs font-semibold text-mute">${q.d}</span></span>
+            </button>`)}
+        </section>
+      </div>`;
+  }
+
+  /* ---- learning flow: học xong bài nào mới mở khóa tính năng đó ---- */
+  const LOCKS = { tasks: ["money"], wallet: ["money"], goals: ["needs", "saving"], shop: ["spending"], requests: ["spending"] };
+  const LESSONS = [
+    { id: "money", title: "Tiền là gì?", en: "What Is Money?", icon: "wallet", unlock: "Nhiệm vụ kiếm tiền và Ví tiền ảo",
+      desc: "Hiểu tiền là gì và vì sao chúng ta cần đến tiền.", sub: "Tiền giúp ta mua thứ cần thiết và để dành cho tương lai.",
+      cols: [["Tiền dùng để", "Những việc tiền giúp được", ["Mua đồ cần thiết", "Trao đổi hàng hóa", "Để dành cho tương lai"]], ["Tiền đến từ đâu?", "Tiền không tự xuất hiện", ["Làm việc, làm nhiệm vụ", "Tiền thưởng", "Tiền tiêu vặt"]]],
+      tip: "Ghi nhớ: tiền kiếm được nhờ nỗ lực. Hoàn thành nhiệm vụ thì phần thưởng mới vào ví!",
+      q: "Trong Tỷ Phú Tí Hon, làm thế nào để nhận tiền thưởng vào ví?",
+      opts: [{ id: "A", label: "Hoàn thành nhiệm vụ và chờ bố mẹ xác nhận" }, { id: "B", label: "Chờ tiền tự động rơi vào ví" }], ok: "A",
+      yes: "Chính xác! Làm xong nhiệm vụ, bố mẹ xác nhận thì thưởng mới vào ví.", no: "Chưa đúng. Tiền thưởng chỉ có khi bạn hoàn thành nhiệm vụ nhé!" },
+    { id: "needs", title: "Cần và Muốn", en: "Needs vs. Wants", icon: "check", unlock: "Mục tiêu tiết kiệm (cùng bài Tiết kiệm tiền)",
+      desc: "Phân biệt thứ cần có và thứ chỉ muốn có.", sub: "Cần là thứ phải có để sống và học tập. Muốn là thứ bạn thích nhưng có thể chờ.",
+      cols: [["Needs", "Những thứ cần thiết", ["Thức ăn", "Nước uống", "Đồ dùng học tập cần thiết"]], ["Wants", "Những thứ mình muốn có", ["Đồ chơi mới", "Trò chơi điện tử"]]],
+      tip: "Hỏi mình trước khi mua: \"Nếu thiếu món này, mình có còn sống và học tập tốt không?\"",
+      q: "Bạn đã có một chiếc balô vẫn sử dụng tốt, nhưng thấy một chiếc balô mới rất đẹp. Mua chiếc balô mới thuộc trường hợp nào?",
+      opts: [{ id: "A", label: "Need", sub: "Thứ cần có" }, { id: "B", label: "Want", sub: "Thứ muốn có" }], ok: "B",
+      yes: "Chính xác! Vì balô cũ vẫn dùng tốt nên mua mới chỉ là mong muốn.", no: "Chưa đúng rồi. Mua thêm khi đã có balô tốt là mong muốn nhé!" },
+    { id: "saving", title: "Tiết kiệm tiền", en: "Saving Money", icon: "target", unlock: "Mục tiêu tiết kiệm (cùng bài Cần và Muốn)",
+      desc: "Để dành từng chút một cho mục tiêu của bạn.", sub: "Để dành đều đặn, ước mơ sẽ sớm thành thật.",
+      cols: [["Nên làm", "Cách tiết kiệm tốt", ["Đặt mục tiêu rõ ràng", "Để dành một phần mỗi lần nhận tiền", "Chờ đủ tiền rồi mới mua"]], ["Nên tránh", "Thói quen cần bỏ", ["Tiêu hết ngay khi có tiền", "Mua theo cảm hứng"]]],
+      tip: "Mục tiêu 500.000 chia ra từng phần nhỏ sẽ dễ đạt hơn nhiều!",
+      q: "Bạn muốn mua món đồ giá 500.000 và mỗi tuần nhận 100.000. Cách nào tốt nhất?",
+      opts: [{ id: "A", label: "Tiêu hết 100.000 mỗi tuần vào đồ ăn vặt" }, { id: "B", label: "Để dành một phần mỗi tuần cho đến khi đủ tiền" }], ok: "B",
+      yes: "Chính xác! Để dành đều đặn là cách nhanh nhất tới mục tiêu.", no: "Chưa đúng. Tiêu hết ngay thì sẽ không bao giờ đủ tiền nhé!" },
+    { id: "spending", title: "Chi tiêu thông minh", en: "Smart Spending", icon: "cart", unlock: "Cửa hàng và Yêu cầu mua sắm",
+      desc: "Chi tiêu khôn ngoan, mua đúng thứ đáng mua.", sub: "Nghĩ kỹ trước khi mua giúp tiền của bạn đi đúng chỗ.",
+      cols: [["Hãy tự hỏi", "Trước khi mua", ["Mình có thật sự cần không?", "Giá có hợp lý không?", "Mình đã đủ tiền chưa?"]], ["Hãy nhớ", "Khi muốn mua đồ", ["Xin phép bố mẹ trước", "So sánh trước khi chọn"]]],
+      tip: "Mua ít nhưng đúng thứ cần còn hơn mua nhiều rồi hối tiếc.",
+      q: "Trước khi gửi yêu cầu mua một món đồ, bạn nên làm gì?",
+      opts: [{ id: "A", label: "Gửi ngay khi thấy thích" }, { id: "B", label: "Nghĩ xem có cần và đủ tiền không, rồi mới xin bố mẹ" }], ok: "B",
+      yes: "Chính xác! Cân nhắc kỹ rồi mới xin bố mẹ là chi tiêu thông minh.", no: "Chưa đúng. Hãy cân nhắc trước khi xin mua nhé!" }
+  ];
+  function LockPanel({ S, screen, miss }) {
+    const names = miss.map((id) => LESSONS.find((x) => x.id === id));
+    const what = { tasks: "Nhiệm vụ kiếm tiền", wallet: "Ví tiền ảo", goals: "Mục tiêu tiết kiệm", shop: "Cửa hàng", requests: "Yêu cầu mua sắm" }[screen];
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title=${what} sub="Tính năng này mở khóa sau khi bạn học xong bài học." />`} />
+        <section className=${cardCls + " flex flex-col items-center gap-3 !p-8 text-center"}>
+          <div className="grid h-16 w-16 place-items-center rounded-full bg-canvas text-mute"><${Icon} name="lock" size=${30} /></div>
+          <h2 className="text-xl font-extrabold">Tính năng đang bị khóa</h2>
+          <p className="max-w-md text-sm font-semibold text-mute">Hãy học xong ${names.map((x) => "\"" + x.title + "\"").join(" và ")} để mở khóa ${what}.</p>
+          <button onClick=${() => S.go("learn")} className=${btn("green")}>Đến bài học <${Icon} name="arrow" size=${18} /></button>
+        </section>
+      </div>`;
+  }
+  function Learn({ S }) {
+    const n = Object.keys(S.learned).length;
+    return html`
+      <div className="pop">
+        <${BackLink} onClick=${() => S.go("home")}>Trang chủ<//>
+        <${Top} S=${S} left=${html`<${PageTitle} title="Bài học tài chính" sub=${"Học xong bài nào, mở khóa tính năng đó. Đã học " + n + "/4 bài."} />`} />
+        <div className="g2">
+          ${LESSONS.map((l, i) => {
+            const done = !!S.learned[l.id];
+            const open = i === 0 || !!S.learned[LESSONS[i - 1].id];
+            return html`
+              <article key=${l.id} className=${cardCls + " flex min-w-0 flex-col gap-3 " + (open && !done ? "!border-2 !border-brand" : "")}>
+                <div className="flex items-center justify-between gap-3">
+                  <div className=${"grid h-11 w-11 place-items-center rounded-2xl " + (open ? "bg-brand text-white" : "bg-canvas text-mute")}><${Icon} name=${l.icon} size=${22} /></div>
+                  ${done ? html`<${Chip}><${Icon} name="check" size=${13} /> Đã học<//>` : open ? html`<${Chip} tone="warn">Sẵn sàng<//>` : html`<${Chip} tone="grey"><${Icon} name="lock" size=${13} /> Học bài trước để mở<//>`}
+                </div>
+                <div><h2 className="text-xl font-extrabold leading-tight">${l.title}</h2><div className="text-sm font-bold text-mute">${l.en}</div></div>
+                <p className="text-sm text-mute">${l.desc}</p>
+                <div className="flex-1 text-sm font-bold text-brand-dark">Mở khóa: ${l.unlock}</div>
+                <button disabled=${!open} onClick=${() => S.openLesson(l.id)} className=${btn("green", "sm") + " self-start"}>${done ? "Học lại" : "Start Lesson"} ${open && html`<${Icon} name="arrow" size=${16} />`}</button>
+              </article>`;
+          })}
+        </div>
+      </div>`;
+  }
+  function Lesson({ S }) {
+    const idx = LESSONS.findIndex((x) => x.id === S.lessonId);
+    const l = LESSONS[idx];
+    const tone = [["bg-brand-soft", "text-brand-dark", "text-[#3C5A41]"], ["bg-sun-soft", "text-[#7A5200]", "text-[#6B5A2C]"]];
+    return html`
+      <div className="pop">
+        <${BackLink} onClick=${() => S.go("learn")}>Bài học tài chính<//>
+        <${Top} S=${S} left=${html`<${PageTitle} title=${l.en + " - Lesson " + (idx + 1) + " of 4"} sub=${l.sub} />`} />
+        <div className="mb-4 flex items-center gap-3">
+          <span className="rounded-full bg-brand px-4 py-1 text-sm font-extrabold text-white">1. Học</span>
+          <span className="h-1 w-8 rounded-full bg-[#D5DED8]"></span>
+          <span className="rounded-full border border-line bg-white px-4 py-1 text-sm font-extrabold text-mute">2. Luyện tập</span>
+        </div>
+        <div className="g2">
+          ${l.cols.map(([t, sb, items], c) => html`
+            <section key=${t} className=${"min-w-0 rounded-2xl p-5 " + tone[c][0]}>
+              <h2 className=${"text-3xl font-extrabold " + tone[c][1]}>${t}</h2>
+              <p className=${"mb-3 text-sm font-semibold " + tone[c][2]}>${sb}</p>
+              <ul className="flex flex-col gap-2.5">
+                ${items.map((x) => html`
+                  <li key=${x} className="flex items-center gap-3 rounded-xl bg-white px-4 py-2.5 text-base font-bold">
+                    <span className=${"grid h-6 w-6 shrink-0 place-items-center rounded-full font-display text-sm font-extrabold " + (c === 0 ? "bg-brand text-white" : "bg-sun")}>${c === 0 ? html`<${Icon} name="check" size=${14} stroke=${3} />` : "?"}</span>${x}
+                  </li>`)}
+              </ul>
+            </section>`)}
+        </div>
+        <p className="mt-4 rounded-2xl border border-dashed border-brand bg-white p-3 text-sm font-semibold text-brand-dark">${l.tip}</p>
+        <div className="mt-5 flex justify-end"><button onClick=${() => S.go("quiz")} className=${btn("green")}>Start Practice <${Icon} name="arrow" size=${18} /></button></div>
+      </div>`;
+  }
+  function Quiz({ S }) {
+    const l = LESSONS.find((x) => x.id === S.lessonId);
+    const [choice, setChoice] = useState(null);
+    const [submitted, setSubmitted] = useState(false);
+    const correct = choice === l.ok;
+    const reset = () => { setChoice(null); setSubmitted(false); };
+    return html`
+      <div className="pop">
+        <${BackLink} onClick=${() => S.go("lesson")}>Quay lại bài học<//>
+        <${Top} S=${S} left=${html`<${PageTitle} title="Luyện tập" sub=${l.en + " · Câu hỏi 1/1"} />`} />
+        <section className=${cardCls + " !p-5"}>
+          <h2 className="text-xl font-bold leading-snug">${l.q}</h2>
+          <div className="g2 mt-5" role="group" aria-label="Đáp án">
+            ${l.opts.map((o) => {
+              const on = choice === o.id;
+              let cls = "border-line bg-white hover:border-brand hover:bg-[#F2F9F3]";
+              if (on && !submitted) cls = "border-brand bg-brand-soft";
+              if (on && submitted) cls = correct ? "border-brand bg-brand-soft" : "border-[#E8A317] bg-sun-soft";
+              return html`
+                <button key=${o.id} disabled=${submitted} aria-pressed=${on} onClick=${() => setChoice(o.id)} className=${"flex items-center gap-3 rounded-2xl border-2 p-3.5 text-left transition disabled:cursor-default " + cls}>
+                  <span className=${"grid h-11 w-11 shrink-0 place-items-center rounded-xl font-display text-2xl font-extrabold " + (on ? "bg-brand text-white" : "bg-canvas text-brand-dark")}>${o.id}</span>
+                  <span><span className="block font-display text-lg font-bold leading-tight">${o.label}</span>${o.sub && html`<span className="block text-sm font-semibold text-mute">${o.sub}</span>`}</span>
+                </button>`;
+            })}
+          </div>
+          ${!submitted && html`
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-sm font-semibold text-mute">${choice ? "Sẵn sàng nộp bài!" : "Chọn một đáp án để tiếp tục."}</span>
+              <button disabled=${!choice} onClick=${() => { setSubmitted(true); if (correct) S.finishLesson(l.id); }} className=${btn("green")}>Submit Answer</button>
+            </div>`}
+        </section>
+        ${submitted && html`
+          <section role="status" className=${"pop mt-4 rounded-2xl border-2 p-5 " + (correct ? "border-brand bg-brand-soft" : "border-[#E8A317] bg-sun-soft")}>
+            <h2 className=${"text-3xl font-extrabold " + (correct ? "text-brand-dark" : "text-[#7A5200]")}>${correct ? "Great Job! 🎉" : "Good Try! 💡"}</h2>
+            <p className="mt-1 text-base font-semibold">${correct ? l.yes : l.no}</p>
+            ${correct && html`<p className="mt-1 text-sm font-extrabold text-brand-dark">Đã mở khóa: ${l.unlock}</p>`}
+            <div className="mt-3">${correct
+              ? html`<button onClick=${() => S.go("learn")} className=${btn("green")}>Back to Lessons</button>`
+              : html`<button onClick=${reset} className=${btn("sun")}>Try Again</button>`}</div>
+          </section>`}
+      </div>`;
+  }
+
+  /* ---- other child screens ---- */
+  function ChildTasks({ S }) {
+    const done = S.tasks.filter((t) => t.done).length;
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title="Nhiệm vụ" sub="Hoàn thành nhiệm vụ để nhận thưởng vào ví." />`} />
+        <section className=${cardCls + " mb-3 flex flex-wrap items-center gap-3"}>
+          <${EmojiTile} emoji="📘" tone="bg-sun-soft" />
+          <div className="min-w-0 flex-1"><div className="font-display text-[17px] font-bold leading-tight">Bài học tài chính · ${Object.keys(S.learned).length}/4 bài</div><div className="text-sm font-semibold text-mute">Học tiếp các bài để mở khóa thêm tính năng.</div></div>
+          <button onClick=${() => S.go("learn")} className=${btn("green", "sm")}>Start Learning <${Icon} name="arrow" size=${15} /></button>
+        </section>
+        <section className=${cardCls}>
+          <div className="mb-1 flex items-center justify-between gap-3 text-sm font-bold text-mute"><span>Đã hoàn thành ${done}/${S.tasks.length} nhiệm vụ</span><span className="tnum">${Math.round((done / S.tasks.length) * 100)}%</span></div>
+          <${Progress} value=${done} max=${S.tasks.length} h="h-2.5" />
+          <ul className="mt-2 divide-y divide-line">${S.tasks.map((t) => html`<${TaskRow} key=${t.id} t=${t} onDone=${S.completeTask} />`)}</ul>
+          <p className="mt-1 text-sm font-semibold text-mute">Bấm "Chưa hoàn thành" khi bạn đã làm xong. Phụ huynh xác nhận thì phần thưởng mới vào ví.</p>
+        </section>
+      </div>`;
+  }
+  function Wallet({ S }) {
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title="Ví tiền ảo" sub="Xem số tiền bạn có và tiền đã đi đâu." />`} />
+        <section className="mb-3 flex items-center gap-4 rounded-3xl bg-brand p-5 text-white shadow-[0_5px_0_#1B5E20]">
+          <${Coin} size=${56} />
+          <div><div className="text-sm font-bold uppercase tracking-wider text-white/80">Số dư hiện tại</div><div className="tnum font-display text-5xl font-extrabold leading-none">${fmt(S.balance)}</div><div className="font-bold text-white/85">VNĐ ảo</div></div>
+        </section>
+        <section className=${cardCls}>
+          <h2 className="mb-1 text-lg font-extrabold">Lịch sử giao dịch</h2>
+          <ul className="divide-y divide-line">
+            ${S.txs.map((t, i) => html`
+              <li key=${i} className="flex items-center justify-between gap-3 py-2.5">
+                <span className="min-w-0 font-bold">${t.t}</span>
+                <span className=${"tnum shrink-0 font-display text-lg font-extrabold " + (t.a >= 0 ? "text-brand" : "text-bad")}>${t.a >= 0 ? "+" : "−"}${fmt(Math.abs(t.a))}</span>
+              </li>`)}
+          </ul>
+        </section>
+      </div>`;
+  }
+  function Goals({ S }) {
+    const [open, setOpen] = useState(false);
+    const [name, setName] = useState("");
+    const [target, setTarget] = useState("");
+    const submit = (e) => {
+      e.preventDefault();
+      const amount = parseInt(String(target).replace(/\D/g, ""), 10);
+      if (!name.trim() || !amount) { S.toast("Hãy nhập tên mục tiêu và số tiền cần tiết kiệm."); return; }
+      S.addGoal(name.trim(), amount); setName(""); setTarget(""); setOpen(false);
+    };
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title="Mục tiêu tiết kiệm" sub="Luyện tập để dành tiền ảo từng chút một." />`} />
+        <p className="mb-3 rounded-2xl bg-sun-soft px-4 py-3 text-sm font-semibold text-[#7A5200]">Đây là tiền ảo dùng để luyện tập thói quen tiết kiệm. Khi bé đạt mục tiêu, bố mẹ sẽ quyết định phần thưởng thật.</p>
+        <div className="g2">
+          ${S.goals.map((g) => html`<${GoalTile} key=${g.id} g=${g} onAdd=${S.saveToGoal} />`)}
+          ${open
+            ? html`
+              <form onSubmit=${submit} className=${cardCls + " flex flex-col gap-2 !p-3"}>
+                <label htmlFor=${"goal-name-" + S.role} className="text-sm font-bold text-mute">Tên mục tiêu</label>
+                <input id=${"goal-name-" + S.role} value=${name} onChange=${(e) => setName(e.target.value)} placeholder="Ví dụ: Bộ bút màu mới" className="rounded-xl border-2 border-line px-3 py-2 font-semibold" />
+                <label htmlFor=${"goal-target-" + S.role} className="text-sm font-bold text-mute">Số tiền cần (VNĐ ảo)</label>
+                <input id=${"goal-target-" + S.role} inputMode="numeric" value=${target} onChange=${(e) => setTarget(e.target.value)} placeholder="Ví dụ: 200000" className="rounded-xl border-2 border-line px-3 py-2 font-semibold" />
+                <div className="flex gap-2"><button type="submit" className=${btn("green", "sm")}>Lưu mục tiêu</button><button type="button" onClick=${() => setOpen(false)} className=${btn("ghost", "sm")}>Hủy</button></div>
+              </form>`
+            : html`<button onClick=${() => setOpen(true)} className="flex min-h-[96px] flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-dashed border-[#BFD3FF] bg-white text-sm font-bold text-azure hover:bg-azure-soft"><${Icon} name="plus" size=${22} />Thêm mục tiêu</button>`}
+        </div>
+        <p className="mt-3 text-sm font-semibold text-mute">Ví còn <span className="tnum font-extrabold">${fmt(S.balance)}</span> VNĐ ảo.</p>
+      </div>`;
+  }
+  function Shop({ S }) {
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title="Cửa hàng" sub="Chọn món bạn muốn, rồi gửi yêu cầu cho bố mẹ duyệt." />`} />
+        <div className="g2">
+          ${SHOP.map((it) => {
+            const r = S.requests.find((x) => x.item === it.name);
+            return html`
+              <article key=${it.name} className=${cardCls + " flex min-w-0 flex-col gap-3"}>
+                <div className="flex items-center gap-3"><${EmojiTile} emoji=${it.emoji} /><div className="min-w-0"><h2 className="text-lg font-extrabold leading-tight">${it.name}</h2><div className="tnum flex items-center gap-1.5 text-sm font-bold text-[#B47A00]"><${Coin} size=${15} />${fmt(it.price)}</div></div></div>
+                <div className="mt-auto">
+                  ${r && r.status !== "rejected"
+                    ? html`<${ReqChip} status=${r.status} />`
+                    : html`<button onClick=${() => S.sendRequest(it)} className=${btn("green", "sm")}>${r ? "Gửi lại yêu cầu" : "Gửi yêu cầu mua"}</button>`}
+                </div>
+              </article>`;
+          })}
+        </div>
+      </div>`;
+  }
+  function ChildRequests({ S }) {
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title="Yêu cầu mua sắm" sub="Theo dõi các món bạn đã xin bố mẹ." />`} />
+        <section className=${cardCls}>
+          <ul className="divide-y divide-line">
+            ${S.requests.map((r) => html`
+              <li key=${r.id} className="flex items-center gap-3 py-2.5">
+                <${EmojiTile} emoji=${r.emoji} />
+                <div className="min-w-0 flex-1"><div className="font-display text-[17px] font-bold leading-tight">${r.item}</div><div className="tnum text-sm font-semibold text-mute">${r.date} · ${fmt(r.price)} VNĐ ảo</div></div>
+                <${ReqChip} status=${r.status} />
+              </li>`)}
+          </ul>
+          <button onClick=${() => S.go("shop")} className=${btn("green", "sm") + " mt-3"}>Đến cửa hàng <${Icon} name="arrow" size=${15} /></button>
+        </section>
+      </div>`;
+  }
+
+  /* ============================== PARENT ============================== */
+  function ReqActions({ r, S, full }) {
+    if (r.status === "pending") {
+      const ok = S.balance >= r.price;
+      return html`<div className="flex flex-wrap gap-1.5">
+        <button disabled=${!ok} title=${ok ? "" : "Số dư của bé chưa đủ"} onClick=${() => S.decide(r.id, "approved")} className=${btn("green", "xs")}>Duyệt</button>
+        <button onClick=${() => S.decide(r.id, "rejected")} className=${btn("red", "xs")}>Từ chối</button>
+      </div>`;
+    }
+    return full ? html`<span className="text-sm font-semibold text-mute">Đã xử lý</span>` : html`<button onClick=${() => S.go("requests")} className=${btn("ghost", "xs")}>Xem</button>`;
+  }
+  function Who() { return html`<span className="flex items-center gap-2 font-semibold"><${Avatar} kind="boy" size=${24} />Minh</span>`; }
+  function StatCard({ icon, label, children, sub }) {
+    return html`
+      <div className=${cardCls + " flex min-w-0 items-center gap-3 !p-3"}>
+        ${icon}
+        <div className="min-w-0"><div className="text-xs font-bold text-mute">${label}</div><div className="font-display text-[26px] font-extrabold leading-tight">${children}</div><div className="text-xs font-semibold text-mute">${sub}</div></div>
+      </div>`;
+  }
+  function ParentHome({ S }) {
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`
+          <div className="flex items-center gap-3">
+            <${Avatar} kind="mom" size=${60} />
+            <div className="min-w-0"><h1 className="text-[24px] font-extrabold leading-tight">Xin chào, Chị Lan!</h1><p className="text-sm font-semibold text-mute">Cảm ơn Chị đã đồng hành để con phát triển thói quen tài chính tốt nhé!</p></div>
+          </div>`} />
+
+        <section className="g3 mb-3">
+          <${StatCard} icon=${html`<${Avatar} kind="boy" size=${44} />`} label="Tổng số con" sub="Đang hoạt động"><span className="tnum">1</span><//>
+          <${StatCard} icon=${html`<span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sun-soft"><${Coin} size=${30} /></span>`} label="Tổng thưởng đã trao" sub="VNĐ ảo"><span className="tnum">${fmt(S.totalRewards)}</span><//>
+          <${StatCard} icon=${html`<span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-soft text-brand"><${Icon} name="target" size=${24} /></span>`} label="Mục tiêu tiết kiệm" sub="Đang thực hiện"><span className="tnum">${S.goals.length}</span><//>
+        </section>
+
+        <section className=${cardCls + " mb-3"}>
+          <h2 className="mb-2 text-lg font-extrabold">Danh sách con</h2>
+          <div className="flex flex-wrap items-center gap-3">
+            <button onClick=${() => S.go("kids")} className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-line p-2.5 text-left hover:bg-canvas">
+              <${Avatar} kind="boy" size=${44} />
+              <span className="min-w-0 flex-1"><span className="block font-display text-lg font-bold leading-tight">Minh</span><span className="block text-xs font-semibold text-mute">8 tuổi • Lớp 3</span></span>
+              <${Icon} name="chevR" size=${18} />
+            </button>
+            <button onClick=${() => S.toast("Bản mockup chưa hỗ trợ thêm con.")} className=${btn("outline", "sm")}><${Icon} name="plus" size=${16} /> Thêm con</button>
+          </div>
+        </section>
+
+        <section className=${cardCls + " mb-3"}>
+          <${SectionHead} title="Nhiệm vụ gần đây" onAll=${() => S.go("tasks")} />
+          <${Table} head=${["Tên nhiệm vụ", "Người thực hiện", "Trạng thái", "Thưởng"]} min=${440}>
+            ${S.tasks.slice(-3).map((t) => html`
+              <tr key=${t.id}>
+                <td className="px-2 py-2.5 font-bold"><span className="mr-1.5">${t.emoji}</span>${t.name}</td>
+                <td className="px-2 py-2.5"><${Who} /></td>
+                <td className="px-2 py-2.5"><${TaskChip} done=${t.done} submitted=${t.submitted} confirm=${S.confirmTask} id=${t.id} /></td>
+                <td className="px-2 py-2.5"><span className="flex items-center gap-1.5 font-bold text-[#B47A00]"><${Coin} size=${15} />+${t.reward}</span></td>
+              </tr>`)}
+          <//>
+        </section>
+
+        <section className=${cardCls}>
+          <${SectionHead} title="Yêu cầu mua sắm" onAll=${() => S.go("requests")} />
+          <${Table} head=${["Sản phẩm", "Người yêu cầu", "Ngày gửi", "Trạng thái", "Hành động"]} min=${540}>
+            ${S.requests.slice(0, 3).map((r) => html`
+              <tr key=${r.id}>
+                <td className="px-2 py-2.5 font-bold"><span className="mr-1.5">${r.emoji}</span>${r.item}</td>
+                <td className="px-2 py-2.5"><${Who} /></td>
+                <td className="tnum px-2 py-2.5 font-semibold text-mute">${r.date}</td>
+                <td className="px-2 py-2.5"><${ReqChip} status=${r.status} /></td>
+                <td className="px-2 py-2.5"><${ReqActions} r=${r} S=${S} /></td>
+              </tr>`)}
+          <//>
+        </section>
+      </div>`;
+  }
+  function Kids({ S }) {
+    const done = S.tasks.filter((t) => t.done).length;
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title="Quản lý con" sub="Hồ sơ và tình hình tài chính của con." />`} />
+        <section className=${cardCls}>
+          <div className="flex flex-wrap items-center gap-4">
+            <${Avatar} kind="boy" size=${68} />
+            <div className="min-w-0 flex-1"><h2 className="text-2xl font-extrabold leading-tight">Minh</h2><p className="font-semibold text-mute">8 tuổi • Lớp 3</p></div>
+          </div>
+          <div className="g3 mt-4">
+            <div className="rounded-xl bg-sun-soft p-3"><div className="text-xs font-bold text-[#8A5F0B]">Số dư ví</div><div className="tnum font-display text-xl font-extrabold">${fmt(S.balance)}</div></div>
+            <div className="rounded-xl bg-brand-soft p-3"><div className="text-xs font-bold text-brand-dark">Nhiệm vụ đã xong</div><div className="tnum font-display text-xl font-extrabold">${done}/${S.tasks.length}</div></div>
+            <div className="rounded-xl bg-azure-soft p-3"><div className="text-xs font-bold text-azure">Mục tiêu tiết kiệm</div><div className="tnum font-display text-xl font-extrabold">${S.goals.length}</div></div>
+          </div>
+        </section>
+      </div>`;
+  }
+  function ParentTasks({ S }) {
+    const [name, setName] = useState("");
+    const [reward, setReward] = useState("20");
+    const submit = (e) => {
+      e.preventDefault();
+      const r = parseInt(reward, 10);
+      if (!name.trim() || !r) { S.toast("Hãy nhập tên nhiệm vụ và mức thưởng."); return; }
+      S.assignTask(name.trim(), r); setName("");
+    };
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title="Nhiệm vụ" sub="Giao việc cho con và theo dõi tiến độ." />`} />
+        <section className=${cardCls + " mb-3"}>
+          <${Table} head=${["Tên nhiệm vụ", "Người thực hiện", "Trạng thái", "Thưởng"]} min=${440}>
+            ${S.tasks.map((t) => html`
+              <tr key=${t.id}>
+                <td className="px-2 py-2.5 font-bold"><span className="mr-1.5">${t.emoji}</span>${t.name}</td>
+                <td className="px-2 py-2.5"><${Who} /></td>
+                <td className="px-2 py-2.5"><${TaskChip} done=${t.done} submitted=${t.submitted} confirm=${S.confirmTask} id=${t.id} /></td>
+                <td className="px-2 py-2.5"><span className="flex items-center gap-1.5 font-bold text-[#B47A00]"><${Coin} size=${15} />+${t.reward}</span></td>
+              </tr>`)}
+          <//>
+        </section>
+        <form onSubmit=${submit} className=${cardCls}>
+          <h2 className="mb-2 text-lg font-extrabold">Giao nhiệm vụ mới</h2>
+          <div className="grid gap-3 sm:grid-cols-[1fr_120px_auto] sm:items-end">
+            <div className="flex flex-col gap-1"><label htmlFor="task-name" className="text-sm font-bold text-mute">Tên nhiệm vụ</label><input id="task-name" value=${name} onChange=${(e) => setName(e.target.value)} placeholder="Ví dụ: Đọc sách 20 phút" className="rounded-xl border-2 border-line px-3 py-2 font-semibold" /></div>
+            <div className="flex flex-col gap-1"><label htmlFor="task-reward" className="text-sm font-bold text-mute">Thưởng (nghìn)</label><input id="task-reward" inputMode="numeric" value=${reward} onChange=${(e) => setReward(e.target.value)} className="rounded-xl border-2 border-line px-3 py-2 font-semibold" /></div>
+            <button type="submit" className=${btn("green", "sm")}>Giao nhiệm vụ</button>
+          </div>
+        </form>
+      </div>`;
+  }
+  function Rewards({ S }) {
+    const list = S.txs.filter((t) => t.kind === "reward");
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title="Phần thưởng" sub="Tiền thưởng đã trao cho con." />`} />
+        <section className="mb-3 flex items-center gap-4 rounded-3xl bg-sun-soft p-5">
+          <${Coin} size=${52} />
+          <div><div className="text-sm font-bold text-[#8A5F0B]">Tổng thưởng đã trao</div><div className="tnum font-display text-4xl font-extrabold leading-none">${fmt(S.totalRewards)}</div><div className="font-bold text-[#8A5F0B]">VNĐ ảo</div></div>
+        </section>
+        <section className=${cardCls}>
+          <h2 className="mb-1 text-lg font-extrabold">Thưởng gần đây</h2>
+          ${list.length === 0
+            ? html`<p className="py-3 font-semibold text-mute">Chưa có phần thưởng nào.</p>`
+            : html`<ul className="divide-y divide-line">${list.map((t, i) => html`<li key=${i} className="flex items-center justify-between gap-3 py-2.5"><span className="font-bold">${t.t}</span><span className="tnum font-display text-lg font-extrabold text-brand">+${fmt(t.a)}</span></li>`)}</ul>`}
+        </section>
+      </div>`;
+  }
+  function ParentRequests({ S }) {
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title="Yêu cầu mua sắm" sub=${"Duyệt các món con muốn mua. Số dư của Minh: " + fmt(S.balance) + " VNĐ ảo."} />`} />
+        <section className=${cardCls}>
+          <${Table} head=${["Sản phẩm", "Người yêu cầu", "Ngày gửi", "Giá", "Trạng thái", "Hành động"]} min=${640}>
+            ${S.requests.map((r) => html`
+              <tr key=${r.id}>
+                <td className="px-2 py-2.5 font-bold"><span className="mr-1.5">${r.emoji}</span>${r.item}</td>
+                <td className="px-2 py-2.5"><${Who} /></td>
+                <td className="tnum px-2 py-2.5 font-semibold text-mute">${r.date}</td>
+                <td className="tnum px-2 py-2.5 font-bold">${fmt(r.price)}</td>
+                <td className="px-2 py-2.5"><${ReqChip} status=${r.status} /></td>
+                <td className="px-2 py-2.5"><${ReqActions} r=${r} S=${S} full=${true} /></td>
+              </tr>`)}
+          <//>
+          ${S.requests.some((r) => r.status === "pending" && S.balance < r.price) && html`<p className="mt-3 text-sm font-bold text-bad">Có yêu cầu vượt quá số dư của con, nên chưa thể duyệt.</p>`}
+        </section>
+      </div>`;
+  }
+  function Reports({ S }) {
+    const done = S.tasks.filter((t) => t.done).length;
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title="Báo cáo" sub="Tóm tắt thói quen tài chính của Minh." />`} />
+        <div className="g2">
+          <section className=${cardCls}>
+            <h2 className="mb-3 text-lg font-extrabold">Nhiệm vụ</h2>
+            <div className="mb-1 flex justify-between text-sm font-bold text-mute"><span>Đã hoàn thành</span><span className="tnum">${done}/${S.tasks.length}</span></div>
+            <${Progress} value=${done} max=${S.tasks.length} h="h-3" />
+          </section>
+          <section className=${cardCls}>
+            <h2 className="mb-3 text-lg font-extrabold">Mục tiêu tiết kiệm</h2>
+            <div className="flex flex-col gap-3">
+              ${S.goals.map((g) => html`<div key=${g.id}><div className="mb-1 flex justify-between gap-3 text-sm font-bold text-mute"><span className="min-w-0">${g.name}</span><span className="tnum shrink-0">${Math.round((g.saved / g.target) * 100)}%</span></div><${Progress} value=${g.saved} max=${g.target} h="h-3" /></div>`)}
+            </div>
+          </section>
+        </div>
+      </div>`;
+  }
+  function Switch({ id, label, init }) {
+    const [on, setOn] = useState(init);
+    return html`
+      <li className="flex items-center justify-between gap-4 py-3">
+        <span id=${id} className="min-w-0 font-bold">${label}</span>
+        <button role="switch" aria-checked=${on} aria-labelledby=${id} onClick=${() => setOn(!on)} className=${"relative h-7 w-12 shrink-0 rounded-full transition " + (on ? "bg-brand" : "bg-[#C9D3DF]")}>
+          <span className=${"absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all " + (on ? "left-[22px]" : "left-0.5")}></span>
+        </button>
+      </li>`;
+  }
+  function Settings({ S }) {
+    return html`
+      <div className="pop">
+        <${Top} S=${S} left=${html`<${PageTitle} title="Cài đặt" sub="Tùy chỉnh cách Chị theo dõi con." />`} />
+        <section className=${cardCls}>
+          <ul className="divide-y divide-line">
+            <${Switch} id="sw1" label="Báo cho Chị khi con gửi yêu cầu mua sắm" init=${true} />
+            <${Switch} id="sw2" label="Nhắc con làm nhiệm vụ mỗi ngày" init=${true} />
+            <${Switch} id="sw3" label="Mọi giao dịch cần Chị duyệt" init=${true} />
+          </ul>
+        </section>
+      </div>`;
+  }
+
+  /* ============================== FRAMES & APP ============================== */
+  function Frame({ role, D, active }) {
+    const [screen, setScreen] = useState("home");
+    const ref = useRef(null);
+    const first = useRef(true);
+    useEffect(() => {
+      if (first.current) { first.current = false; return; }
+      const el = ref.current;
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    }, [screen]);
+
+    const [lessonId, setLessonId] = useState("money");
+    const S = { ...D, role, lessonId, go: setScreen, openLesson: (id) => { setLessonId(id); setScreen("lesson"); } };
+    const nav = role === "child" ? CHILD_NAV : PARENT_NAV;
+    const navActive = role === "child" && (screen === "learn" || screen === "lesson" || screen === "quiz") ? "home" : screen;
+    const pending = D.requests.filter((r) => r.status === "pending").length;
+
+    let view;
+    if (role === "child") {
+      const m = { home: ChildHome, learn: Learn, lesson: Lesson, quiz: Quiz, tasks: ChildTasks, wallet: Wallet, goals: Goals, shop: Shop, requests: ChildRequests };
+      const miss = (LOCKS[screen] || []).filter((id) => !D.learned[id]);
+      view = miss.length ? html`<${LockPanel} S=${S} screen=${screen} miss=${miss} />` : html`<${m[screen] || ChildHome} S=${S} />`;
+    } else {
+      const m = { home: ParentHome, kids: Kids, tasks: ParentTasks, rewards: Rewards, requests: ParentRequests, reports: Reports, settings: Settings };
+      view = html`<${m[screen] || ParentHome} S=${S} />`;
+    }
+    return html`
+      <section ref=${ref} aria-label=${role === "child" ? "Giao diện của bé Minh" : "Giao diện của phụ huynh"} className=${"pane frame " + (role === "parent" ? "parent " : "") + (active ? "on" : "")}>
+        <div className="shell">
+          <aside className="side">
+            <${Logo} />
+            <nav aria-label="Menu chính" className="nav">
+              ${nav.map((m) => html`
+                <button key=${m.id} className="nav-btn" onClick=${() => setScreen(m.id)} aria-current=${navActive === m.id ? "page" : undefined}>
+                  <${Icon} name=${m.icon} />
+                  <span className="flex-1">${m.label}</span>
+                  ${role === "child" && (LOCKS[m.id] || []).some((id) => !D.learned[id]) && html`<${Icon} name="lock" size=${14} />`}
+                  ${role === "parent" && m.id === "requests" && pending > 0 && html`<span className="grid h-5 min-w-[20px] place-items-center rounded-full bg-[#F2542D] px-1 text-xs font-extrabold text-white">${pending}</span>`}
+                </button>`)}
+            </nav>
+          </aside>
+          <main className="main" key=${screen}>${view}</main>
+        </div>
+      </section>`;
+  }
+
+  const SHOP = [
+    { name: "Bộ lego", emoji: "🧱", price: 120000 },
+    { name: "Xe đồ chơi", emoji: "🚗", price: 500000 },
+    { name: "Tai nghe", emoji: "🎧", price: 350000 },
+    { name: "Áo thun", emoji: "👕", price: 150000 },
+    { name: "Truyện tranh", emoji: "📚", price: 45000 },
+    { name: "Bộ bút màu", emoji: "🖍️", price: 60000 }
+  ];
+  const INIT = {
+    balance: 150000,
+    totalRewards: 1250000,
+    txs: [
+      { t: "Thưởng: Giúp mẹ nấu ăn", a: 30000, kind: "reward" },
+      { t: "Thưởng: Dọn dẹp phòng ngủ", a: 20000, kind: "reward" },
+      { t: "Tiền tiêu vặt hằng tuần", a: 100000, kind: "allowance" }
+    ],
+    tasks: [
+      { id: 1, name: "Dọn dẹp phòng ngủ", emoji: "🧹", reward: 20, done: true },
+      { id: 2, name: "Giúp mẹ nấu ăn", emoji: "🍳", reward: 30, done: true },
+      { id: 3, name: "Tưới cây", emoji: "🌱", reward: 15, done: false }
+    ],
+    goals: [
+      { id: 1, name: "Mua xe đồ chơi", emoji: "🚗", art: "car", saved: 300000, target: 500000 },
+      { id: 2, name: "Mua tai nghe", emoji: "🎧", art: "head", saved: 100000, target: 1000000 }
+    ],
+    requests: [
+      { id: 1, item: "Bộ lego", emoji: "🧱", price: 120000, date: "12/04/2025", status: "pending" },
+      { id: 2, item: "Tai nghe", emoji: "🎧", price: 350000, date: "10/04/2025", status: "approved" },
+      { id: 3, item: "Áo thun", emoji: "👕", price: 150000, date: "08/04/2025", status: "rejected" }
+    ]
+  };
+
+  function App() {
+    const [view, setView] = useState("child");
+    const [balance, setBalance] = useState(INIT.balance);
+    const [totalRewards, setTotalRewards] = useState(INIT.totalRewards);
+    const [txs, setTxs] = useState(INIT.txs);
+    const [tasks, setTasks] = useState(INIT.tasks);
+    const [goals, setGoals] = useState(INIT.goals);
+    const [requests, setRequests] = useState(INIT.requests);
+    const [learned, setLearned] = useState({});
+    const [toastMsg, setToastMsg] = useState(null);
+    const timer = useRef(null);
+
+    const toast = (m) => { setToastMsg(m); clearTimeout(timer.current); timer.current = setTimeout(() => setToastMsg(null), 2600); };
+    const addTx = (t, a, kind) => { setTxs((p) => [{ t, a, kind }, ...p]); setBalance((b) => b + a); };
+
+    const D = {
+      balance, totalRewards, txs, tasks, goals, requests, learned, toast,
+      finishLesson: (id) => {
+        if (learned[id]) return;
+        const nl = { ...learned, [id]: true };
+        setLearned(nl);
+        toast({ money: "Đã mở khóa: Nhiệm vụ kiếm tiền và Ví tiền ảo!", spending: "Đã mở khóa: Cửa hàng và Yêu cầu mua sắm!",
+          needs: nl.saving ? "Đã mở khóa: Mục tiêu tiết kiệm!" : "Xong bài Cần và Muốn! Học thêm bài Tiết kiệm tiền để mở Mục tiêu tiết kiệm.",
+          saving: nl.needs ? "Đã mở khóa: Mục tiêu tiết kiệm!" : "Xong bài Tiết kiệm tiền! Học thêm bài Cần và Muốn để mở Mục tiêu tiết kiệm." }[id]);
+      },
+      completeTask: (id) => {
+        if (!learned.money) { toast("Hãy học bài \"Tiền là gì?\" để mở khóa nhiệm vụ kiếm tiền."); return; }
+        const t = tasks.find((x) => x.id === id);
+        if (!t || t.done || t.submitted) return;
+        setTasks((p) => p.map((x) => (x.id === id ? { ...x, submitted: true } : x)));
+        toast("Đã gửi cho Chị Lan xác nhận.");
+      },
+      confirmTask: (id) => {
+        const t = tasks.find((x) => x.id === id);
+        if (!t || t.done) return;
+        setTasks((p) => p.map((x) => (x.id === id ? { ...x, done: true, submitted: false } : x)));
+        addTx("Thưởng: " + t.name, t.reward * 1000, "reward");
+        setTotalRewards((v) => v + t.reward * 1000);
+        toast("Đã xác nhận. +" + fmt(t.reward * 1000) + " VNĐ ảo vào ví của Minh.");
+      },
+      assignTask: (name, reward) => { setTasks((p) => [...p, { id: Date.now(), name, emoji: "⭐", reward, done: false }]); toast("Đã giao nhiệm vụ cho Minh."); },
+      saveToGoal: (id) => {
+        if (!(learned.needs && learned.saving)) { toast("Hãy học bài Cần và Muốn và Tiết kiệm tiền để mở khóa mục tiêu."); return; }
+        const g = goals.find((x) => x.id === id);
+        if (!g || g.saved >= g.target) return;
+        const amt = Math.min(10000, g.target - g.saved);
+        if (balance < amt) { toast("Ví chưa đủ tiền để gửi thêm."); return; }
+        setGoals((p) => p.map((x) => (x.id === id ? { ...x, saved: x.saved + amt } : x)));
+        addTx("Gửi vào mục tiêu: " + g.name, -amt, "save");
+        toast(g.saved + amt >= g.target ? "Chúc mừng! Bạn đã đạt mục tiêu. Hãy nói với bố mẹ để nhận phần thưởng thật nhé!" : "Đã gửi " + fmt(amt) + " VNĐ ảo vào mục tiêu.");
+      },
+      addGoal: (name, target) => { if (!(learned.needs && learned.saving)) { toast("Hãy học bài Cần và Muốn và Tiết kiệm tiền để mở khóa mục tiêu."); return; } setGoals((p) => [...p, { id: Date.now(), name, emoji: "🎯", saved: 0, target }]); toast("Đã thêm mục tiêu mới."); },
+      sendRequest: (it) => {
+        if (!learned.spending) { toast("Hãy học bài Chi tiêu thông minh để mở khóa gửi yêu cầu mua."); return; }
+        setRequests((p) => [{ id: Date.now(), item: it.name, emoji: it.emoji, price: it.price, date: today(), status: "pending" }, ...p]);
+        toast("Đã gửi yêu cầu cho Chị Lan.");
+      },
+      decide: (id, status) => {
+        const r = requests.find((x) => x.id === id);
+        if (!r || r.status !== "pending") return;
+        if (status === "approved") {
+          if (balance < r.price) { toast("Số dư của con chưa đủ."); return; }
+          addTx("Mua: " + r.item, -r.price, "spend");
+        }
+        setRequests((p) => p.map((x) => (x.id === id ? { ...x, status } : x)));
+        toast(status === "approved" ? "Đã duyệt yêu cầu mua " + r.item + "." : "Đã từ chối yêu cầu mua " + r.item + ".");
+      }
+    };
+
+    return html`
+      <div className="page">
+        <div className="switcher grid-cols-2 gap-1 rounded-xl border border-line bg-white p-1" role="group" aria-label="Chọn giao diện">
+          ${[["child", "Bé Minh"], ["parent", "Phụ huynh"]].map(([r, l]) => html`
+            <button key=${r} aria-pressed=${view === r} onClick=${() => setView(r)} className=${"flex-1 rounded-lg px-3 py-2 font-display text-base font-bold transition " + (view === r ? "bg-azure text-white" : "text-mute hover:bg-canvas")}>${l}</button>`)}
+        </div>
+        <div className="both">
+          <${Frame} role="child" D=${D} active=${view === "child"} />
+          <${Frame} role="parent" D=${D} active=${view === "parent"} />
+        </div>
+        ${toastMsg && html`<div role="status" className="pop fixed left-1/2 z-50 w-max max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-xl bg-ink px-5 py-3 text-center text-sm font-bold text-white shadow-lg" style=${{ bottom: "max(16px, env(safe-area-inset-bottom, 0px))" }}>${toastMsg}</div>`}
+      </div>`;
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+})();
+</script>
+
+</body></html>
